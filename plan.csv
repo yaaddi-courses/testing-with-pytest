@@ -1,0 +1,46 @@
+section,deck,pack,level,keywords,terms,kind,main_card_id
+Foundations,What pytest Is and Why It Replaced unittest,pytest tests are written as:,1,pytest|assert,pytest|assert,teach,1
+Foundations,What pytest Is and Why It Replaced unittest,pytest checks results using:,1,assertEqual,assertEqual,teach,9
+Foundations,Installing pytest and Running Your First Test,You install pytest using:,1,pip,pip,teach,17
+Foundations,Installing pytest and Running Your First Test,Which command runs your tests?,1,Which command runs your tests?,,teach,25
+Foundations,Test Discovery Conventions,pytest finds test files starting with:,1,pytest finds test files starting with:,,teach,33
+Foundations,Test Discovery Conventions,pytest discovers functions named:,1,pytest discovers functions named:,,teach,41
+Foundations,Writing Assertions with Plain assert,assert fails the test when its expression is:,1,assert fails the test when its expression is:,,teach,49
+Foundations,Writing Assertions with Plain assert,A custom assert message follows a:,1,A custom assert message follows a:,,teach,57
+Fixtures,Assertion Rewriting and Failure Messages,"On failure, pytest shows the:",1,test discovery|assertion rewriting,test discovery|assertion rewriting,teach,65
+Fixtures,Fixtures Fundamentals,You declare a fixture with:,1,fixture|decorator|teardown,fixture|decorator|teardown,teach,74
+Fixtures,Fixtures Fundamentals,A test uses a fixture by:,1,A test uses a fixture by:,,teach,82
+Fixtures,Fixture Scopes,The default fixture scope is:,1,fixture scope|session scope,fixture scope|session scope,teach,152
+Fixtures,Fixture Scopes,A broad fixture scope is usually:,2,class scope|test isolation,class scope|test isolation,teach,161
+Fixtures,conftest.py and Fixture Sharing,`conftest.py` fixtures are available:,2,conftest.py,conftest.py,teach,170
+Fixtures,conftest.py and Fixture Sharing,A closer `conftest.py` fixture:,2,A closer `conftest.py` fixture:,,teach,179
+Fixtures,"Built-in Fixtures: tmp_path, capsys, monkeypatch",tmp_path fixture provides a:,2,tmp_path,tmp_path,teach,188
+Fixtures,"Built-in Fixtures: tmp_path, capsys, monkeypatch",capsys lets you check a test's:,2,capsys|readouterr,capsys|readouterr,teach,197
+Fixtures,"Built-in Fixtures: tmp_path, capsys, monkeypatch",monkeypatch safely modifies things:,2,monkeypatch,monkeypatch,teach,206
+Fixtures,Yield Fixtures and Teardown,Code after yield in a fixture is:,2,yield fixture,yield fixture,teach,215
+Fixtures,Yield Fixtures and Teardown,"If a test fails, teardown:",2,"If a test fails, teardown:",,teach,225
+Parametrize & Markers,Parametrizing Tests,@pytest.mark.parametrize runs a test:,2,parametrize,parametrize,teach,234
+Parametrize & Markers,Parametrizing Tests,Complete the parametrize decorator.,2,Complete the parametrize decorator.,,teach,243
+Parametrize & Markers,Parametrizing Fixtures,A parametrized fixture varies for:,2,parametrized fixture|request.param,parametrized fixture|request.param,teach,252
+Parametrize & Markers,Parametrizing Fixtures,What attribute reads a fixture's current param?,3,What attribute reads a fixture's current param?,,teach,261
+Parametrize & Markers,"Marking Tests: skip, skipif, xfail",How do you always skip a test?,3,skip|skipif,skip|skipif,teach,301
+Parametrize & Markers,"Marking Tests: skip, skipif, xfail",xfail marks a test as expected to?,3,xfail|XPASS,xfail|XPASS,teach,309
+Parametrize & Markers,Custom Markers and Registration,A custom marker looks like?,3,marker,marker,teach,318
+Parametrize & Markers,Custom Markers and Registration,Unregistered markers by default cause?,3,strict-markers,strict-markers,teach,326
+Parametrize & Markers,Testing Exceptions with pytest.raises,Fill in what pytest.raises expects here.,3,pytest.raises,pytest.raises,teach,334
+Parametrize & Markers,Testing Exceptions with pytest.raises,match= checks the exception's?,3,excinfo,excinfo,teach,343
+Parametrize & Markers,Testing Warnings with pytest.warns,pytest.warns checks code triggers a?,3,pytest.warns,pytest.warns,teach,351
+Plugins & Tooling,Mocking with pytest-mock,pytest-mock gives you which fixture?,3,unittest|pytest-mock|mocker,unittest|pytest-mock|mocker,teach,361
+Plugins & Tooling,Mocking with pytest-mock,assert_called_with checks the mock's?,3,return_value|side_effect|assert_called_with,return_value|side_effect|assert_called_with,teach,370
+Plugins & Tooling,Measuring Coverage with pytest-cov,pytest-cov adds which command-line flag?,3,pytest-cov,pytest-cov,teach,379
+Plugins & Tooling,Measuring Coverage with pytest-cov,Branch coverage additionally tracks?,4,coverage|branch coverage,coverage|branch coverage,teach,388
+Plugins & Tooling,Running Tests in Parallel with pytest-xdist,What does pytest-xdist add to pytest?,4,pytest-xdist,pytest-xdist,teach,452
+Plugins & Tooling,Running Tests in Parallel with pytest-xdist,Why can parallel runs reveal new failures?,4,Why can parallel runs reveal new failures?,,teach,462
+Plugins & Tooling,Configuring pytest: pyproject.toml and ini Options,Where can pytest settings live?,4,addopts|testpaths,addopts|testpaths,teach,470
+Plugins & Tooling,Configuring pytest: pyproject.toml and ini Options,Where do you register custom markers?,4,ini options,ini options,teach,479
+Plugins & Tooling,Organizing a Test Suite: src Layout,"In src layout, app code lives under:",4,src layout|editable install,src layout|editable install,teach,487
+Plugins & Tooling,"Debugging Failing Tests: -v, -x, -k, --pdb",Which flags narrow down a test run?,4,Which flags narrow down a test run?,,teach,496
+Plugins & Tooling,"Debugging Failing Tests: -v, -x, -k, --pdb",Which flags show more detail on failure?,4,Which flags show more detail on failure?,,teach,506
+Plugins & Tooling,Common pytest Anti-Patterns and Best Practices,Testing implementation over behavior mainly causes:,4,anti-pattern,anti-pattern,teach,516
+Plugins & Tooling,Common pytest Anti-Patterns and Best Practices,An over-broad fixture scope mainly risks:,4,An over-broad fixture scope mainly risks:,,teach,524
+Review,Recap: Key Terms,Recap pack 45,4,assertEqual|test discovery|assertion rewriting|session scope|class scope|test isolation|tmp_path|capsys|readouterr|monkeypatch|skipif|xfail|XPASS|excinfo|pytest.warns|unittest|return_value|side_effect|assert_called_with|branch coverage|addopts|testpaths|ini options|src layout|editable install,,review,533
