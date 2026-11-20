@@ -4,7 +4,7 @@
   "description": "The pytest testing framework in depth: fixtures, parametrization, mocking, coverage, and configuration. Assumes you already know Python (see this library's python-basics course) and general testing vocabulary (see testing-in-software-engineering) — this course is about the pytest tool itself.",
   "image": "cover.png",
   "file": "testing-with-pytest.zip",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "tags": [
     "pytest",
     "python",
@@ -52,6 +52,11 @@
       "version": "1.1.4",
       "date": "2026-10-29",
       "notes": "Wording fixes so cards do not use terms before they are taught and practice cards mention their topic."
+    },
+    {
+      "version": "1.1.5",
+      "date": "2026-11-19",
+      "notes": "Fixed wrong or unclear answers, taught missing facts in main cards (test classes, scopes, markers, mocks, coverage), and clarified several practice questions."
     }
   ],
   "toc": [
