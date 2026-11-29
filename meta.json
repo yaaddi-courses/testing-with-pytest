@@ -84,5 +84,6 @@
     "Debugging Failing Tests: -v, -x, -k, --pdb",
     "Common pytest Anti-Patterns and Best Practices",
     "Recap: Key Terms"
-  ]
+  ],
+  "yaaddiFile": "testing-with-pytest.yaaddi"
 }
