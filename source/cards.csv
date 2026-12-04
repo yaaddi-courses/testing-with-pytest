@@ -463,3 +463,6 @@ testpaths = [""___""]|tests",,,,"testpaths tells pytest which directory to searc
 581,22,multiple_choice,exam,,Which flag drops you into the debugger?,`-k`|`--pdb`|`-v`,1,,,It opens at the point of failure.
 582,23,multiple_choice,exam,,Testing internals instead of behavior makes tests:,Faster|Shorter|Brittle,2,,,They break whenever the implementation changes.
 583,23,multiple_choice,exam,,A session-scoped fixture risks leaking:,State|Names|Folders,0,,,Leftover state can affect later tests.
+584,9,multiple_choice,exercise,188,`(tmp_path / 'a.txt').write_text('hi')` writes to:,Temp folder|Repo root|Home dir|RAM only,0,,,`tmp_path` gives each test a fresh temporary directory that pytest cleans up.
+585,17,multiple_choice,exercise,370,`m.return_value = 5; m()` returns:,None|5|Error|MagicMock,1,,,Setting `return_value = 5` makes `m()` return `5`; `side_effect` raises or computes dynamically.
+588,17,multiple_choice,exercise,370,`m.side_effect = KeyError('x'); m()` does what?,Raises KeyError|Returns 'x'|Returns None|Sleeps 1s,0,,,Assigning an exception to `m.side_effect` makes calling `m()` raise `KeyError('x')`.
