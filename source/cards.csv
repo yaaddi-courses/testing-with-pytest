@@ -100,7 +100,7 @@ Tests request fixtures by parameter name: pytest matches the parameter name to t
 154,7,multiple_choice,exercise,152,Which scope runs once per file?,Function|Module|Class,1,,,A module-scoped fixture is built once and reused by every test in that file.
 155,7,select_blank,exercise,152,Session scope fixtures run only ___.,every test|every class|once,2,,,"It is built at first use and torn down at the end of the run. When tests run in parallel, each worker builds its own."
 156,7,true_false,exercise,152,Function scope is pytest's default.,,true,,,"Yes, pytest defaults to function scope, meaning fixtures are re-run before every single test function executes, which is ideal for keeping tests isolated."
-157,7,multiple_choice,exercise,152,Which scope builds one instance per `Test` class?,Function|Class|Session,1,,,Class scope builds one instance for all the test methods of a class.
+157,7,multiple_choice,exercise,152,Which scope shares one fixture per `Test` group?,Function|Class|Session,1,,,Class scope builds one instance for all the test methods of a class.
 158,7,order,exercise,152,Order these scopes from narrowest to widest.,Function|Class|Module|Session,,,,Each level widens how many tests share the same fixture instance.
 159,7,match_pairs,exercise,152,Match each scope to how often it runs.,Function↔Each test|Class↔Once for each group of tests|Module↔Each file|Session↔Whole run,,,,"The scope sets how long one instance lives. When tests run in parallel, each worker builds its own session fixture."
 160,7,true_false,preview,161,Broader fixture scope trades isolation for speed.,,true,,,"A session-scoped database connection is fast to set up once, but tests now share state and can affect each other."
