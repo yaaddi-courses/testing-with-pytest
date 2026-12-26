@@ -66,7 +66,7 @@ Count the saving. Say 400 tests take 30 seconds in total, and 20 slow tests take
 The typing mistake is the dangerous one. If `slwo` were accepted, a slow test would run on every quick check, and all you would notice is a mysterious slowdown. The strict option turns that into an immediate error that names the problem.
 
 ## A common mistake {#mistake}
-A common slip is to leave markers unregistered, so the report fills with warnings that people learn to ignore, and a real typing mistake goes unnoticed. Register every marker and turn on strict mode. Another slip is to invent a marker and never use it to select anything. A marker is only useful if someone runs `-m`.
+A common slip is to leave markers unregistered, so the report fills with warnings that people learn to ignore, and a real typing mistake goes unnoticed. Register every marker and turn on `--strict-markers`. Another slip is to invent a marker and never use it to select anything. A marker is only useful if someone runs `-m`.
 
 ## Key points {#key-points}
 - A marker labels a test so that you can select it with `-m`.

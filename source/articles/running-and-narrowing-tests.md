@@ -61,7 +61,7 @@ Let's see what each line does.
 Now think about time. Say the full suite takes 4 minutes and the login tests take 3 seconds. Running only the login tests 80 times a day while you work saves about 80 × 237 seconds, which is 18,960 seconds, or 5.3 hours. That is why narrowing down is worth learning early.
 
 ## A common mistake {#mistake}
-A common slip is to use `-x` on a CI server and then see only the first failure when you needed the full list. Use it locally, and not in the final check. Another slip is to forget about `-s` and the debugger and add print statements instead. The debugger usually shows you more.
+A common slip is to use `-x` on a CI server and then see only the first failure when you needed the full list. Use it locally, and not in the final check. Another slip is to forget about the debugger and add print statements instead. The debugger usually shows you more.
 
 ## Key points {#key-points}
 - Install with `pip install pytest`, preferably in a virtual environment.

@@ -31,7 +31,7 @@ def database():
 With class scope, pytest builds the fixture once for each test class. All the test methods in the class share it, and pytest rebuilds it when it moves on to the next class. It suits a group of related tests that read the same prepared data, for example all the tests in a class that exercise one object.
 
 ## session scope {#session-scope}
-With session scope, pytest builds the fixture exactly once for the entire run, and every test that asks for it reuses it. This is the fastest option and the least isolated one. Typical uses are starting a test server, creating a database schema or loading a large reference file. Tests should not change anything built at session level, or a narrower fixture should reset it after each test.
+With session scope, pytest builds the fixture exactly once for the entire run, and every test that asks for it reuses it. This is the fastest option and the least isolated one. If you run tests in parallel with pytest-xdist, every worker process is its own run, so each one builds its own copy. Typical uses are starting a test server, creating a database schema or loading a large reference file. Tests should not change anything built at session level, or a narrower fixture should reset it after each test.
 
 ## conftest.py {#conftest-py}
 conftest.py is a file with a special name that pytest loads automatically. Any fixture defined in it becomes available to every test in that directory and below, and you import nothing. You put the shared fixtures there, and tests ask for them by name.

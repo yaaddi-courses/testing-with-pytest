@@ -11,7 +11,7 @@ The CPU, or central processing unit, is the processor that carries out a program
 ## pytest-xdist {#pytest-xdist}
 pytest-xdist is a plugin you install with `pip install pytest-xdist`. It runs your tests across several worker processes at the same time, instead of one after another. pytest starts the workers, hands out the tests among them and gathers the results into one report. A big suite can finish several times faster.
 
-It has other modes as well, for example `--dist loadfile`, which sends all the tests from one file to the same worker, and `--looponfail`, which re-runs failing tests whenever files change.
+It has other modes as well, for example `--dist loadfile`, which sends all the tests from one file to the same worker. Remember that each worker builds its own session fixtures, so a set-up meant to happen once happens once per worker.
 
 ## -n {#n}
 `-n` is the xdist option that sets the number of worker processes. `pytest -n 4` uses four workers, and `pytest -n auto` starts one worker for each CPU core. `auto` is a sensible default, because it fits the machine without you counting. On a continuous-integration server that shares its cores with other jobs, a fixed number may be better.

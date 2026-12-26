@@ -20,7 +20,7 @@ An OS, or operating system, is the software that manages a computer's hardware a
 The options are `reason="..."` for the explanation, `strict=True` to turn an unexpected pass into a failure, `raises=SomeError` to accept only a certain kind of failure, and `run=False` to skip running it.
 
 ## XPASS {#xpass}
-XPASS, "unexpectedly passed", is what pytest reports when a test marked `xfail` actually passes. It probably means that the bug has been fixed and the mark is out of date. By default pytest only reports an XPASS, and that is easy to miss. With `strict=True` it counts as a failure, which forces someone to remove the mark. Many projects turn on strict mode for all xfails in the configuration with `xfail_strict = true`.
+XPASS, "unexpectedly passed", is what pytest reports when a test marked `xfail` actually passes. It probably means that the bug has been fixed and the mark is out of date. By default pytest only reports an XPASS, and that is easy to miss. With `strict=True` it counts as a failure, which forces someone to remove the mark. Many projects make every xfail strict in the configuration with `xfail_strict = true`.
 
 ## A worked example {#example}
 Here are two marked tests:
@@ -59,7 +59,7 @@ Now suppose a future change makes it pass. Because of `strict=True`, the report 
 Count the outcome for a suite of 100 tests where 2 are skipped, 1 is xfailed and 97 pass. The report reads "97 passed, 2 skipped, 1 xfailed", and the exit status says success. If you had deleted those three tests, the report would say only "97 passed", and nobody would know about the other three.
 
 ## A common mistake {#mistake}
-A common slip is to skip a test with no reason, or never to revisit skips. A growing pile of skipped tests is a hidden problem, so review them regularly. Another slip is to use `xfail` for a flaky test, one that fails only sometimes. A flaky test needs fixing, because an xfail on it will sometimes pass and cause noise.
+A common slip is to skip a test with no reason, or never to revisit skips. A growing pile of skipped tests is a hidden problem, so review them regularly. Another slip is to use `xfail` for a test that fails only sometimes. Such a test needs fixing, because an xfail on it will sometimes pass and cause noise.
 
 ## Key points {#key-points}
 - `skip` never runs a test. `skipif` skips it only when a condition is true, such as a platform check.

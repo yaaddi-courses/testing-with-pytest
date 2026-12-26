@@ -26,7 +26,7 @@ There is one rule to learn early: patch the name where it is looked up, not wher
 `side_effect` covers behaviour that a fixed return value cannot. It can be an exception, which the mock raises when called. It can be a function, which is called with the same arguments and whose result is returned. Or it can be a list, from which successive calls take successive values. An exception is the way to test how your code copes with a failure, such as a timeout.
 
 ## assert_called_with {#assert-called-with}
-`mock.assert_called_with(...)` checks that the mock was called, and that the most recent call used exactly the arguments you expect. If the arguments differ, the test fails and shows both sets. Related variants check all the calls (`assert_has_calls`) or that nothing was called (`assert_not_called`).
+`mock.assert_called_with(...)` checks that the mock was called, and that the latest call used exactly the arguments you expect. If the arguments differ, the test fails and shows both sets. Related variants check all the calls (`assert_has_calls`) or that nothing was called (`assert_not_called`).
 
 ## assert_called_once {#assert-called-once}
 `mock.assert_called_once()` checks that the mock was called exactly once, whatever the arguments. A related method, `assert_called_once_with(...)`, checks the single call and its arguments together. It catches the bug where code calls a service twice, for example by retrying when it should not.

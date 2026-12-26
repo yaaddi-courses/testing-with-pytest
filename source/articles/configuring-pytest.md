@@ -11,8 +11,10 @@ Left to its defaults, pytest works. Soon, though, you notice that you type the s
 ## ini_options {#ini-options}
 `[tool.pytest.ini_options]` is the named section in `pyproject.toml` where pytest's settings go. Anything you could put on the command line goes there, and a few things that you cannot. The name comes from the older `.ini` format that pytest used before.
 
+Since pytest 9.0 there is also a `[tool.pytest]` table. It takes real TOML types, so `addopts` can be a list and `strict` can be `true`. Use one of the two tables, not both.
+
 ## ini options {#ini-options-term}
-"Ini options" is the name for pytest settings written in a configuration file, as opposed to flags typed on the command line. They can live in the `[tool.pytest.ini_options]` section of `pyproject.toml`, or in a plain `pytest.ini`, `tox.ini` or `setup.cfg` file. Pytest looks in the current folder and then in the parent folders, and the first file with pytest settings wins. To see which one it picked, read the header line pytest prints, `configfile: pyproject.toml`.
+"Ini options" is the name for pytest settings written in a configuration file, as opposed to flags typed on the command line. They can live in the `[tool.pytest.ini_options]` section of `pyproject.toml`, or in a `pytest.toml`, `pytest.ini`, `tox.ini` or `setup.cfg` file. A `pytest.toml` comes first, even before `pyproject.toml`. Pytest looks in the current folder and then in the parent folders, and the first file with pytest settings wins. To see which one it picked, read the header line pytest prints, `configfile: pyproject.toml`.
 
 ## addopts {#addopts}
 `addopts` is an ini option holding command-line flags that pytest applies on every run, so you no longer type them. For example, `addopts = "-v --strict-markers"`. Use it for options you always want, such as strict marker checking or coverage settings. You can still add more flags on the command line.

@@ -1,6 +1,6 @@
 # Fixtures: reusable setup and teardown
 
-**Covers:** fixture, decorator, teardown, close(), yield fixture
+**Covers:** fixture, decorator, teardown, close(), yield fixture, addfinalizer
 
 ## Setting the stage for a test {#overview}
 Think about the last test you wrote. It probably needed something prepared first: a user record, a temporary file, an open connection. If you write that preparation at the top of every test, the code repeats and hides what each test is really about. pytest solves this with fixtures, small functions that prepare things and hand them to any test that asks. In this article we see how fixtures are declared, how tests use them and how they clean up.
@@ -44,6 +44,9 @@ def connection():
 pytest runs the part after the yield when the test finishes, whether it passed or failed. That is the main benefit. The cleanup sits next to the set-up, in the same function, and a failing assertion in the test cannot bypass it.
 
 There is one limit. If the set-up fails before the `yield`, the cleanup does not run. So if a fixture creates several things, give each one its own cleanup, or split them into fixtures that depend on one another.
+
+## addfinalizer {#addfinalizer}
+A fixture that uses `return` can still clean up. It asks for the `request` fixture and calls `request.addfinalizer(conn.close)` before returning. pytest runs that function after the test. Register it right after you open the resource, so that a later failure in the set-up still releases it. For most cases `yield` is shorter and easier to read.
 
 ## A worked example {#example}
 This program imitates what pytest does with a yield fixture, so that you can see the order of events.

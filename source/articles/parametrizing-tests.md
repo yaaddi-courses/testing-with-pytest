@@ -39,6 +39,8 @@ Every test that uses `database` now runs twice, once for each backend, and you d
 ## request.param {#request-param}
 Inside a parametrized fixture, `request.param` holds the single value from the `params` list that is in use for the current run. The fixture asks for the special `request` parameter and reads `.param` from it. Then it builds what it needs from that value, as `connect(request.param)` does above.
 
+There is a second source of values. With `@pytest.mark.parametrize("database", ["sqlite"], indirect=True)`, the test hands its value to the fixture, which reads it from `request.param` in the same way.
+
 ## A worked example {#example}
 This program shows the idea of parametrization and counts the cases.
 

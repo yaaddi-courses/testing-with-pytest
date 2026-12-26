@@ -9,7 +9,7 @@ Python ships with a testing tool of its own, yet many people choose a different 
 unittest is Python's built-in testing framework, and the one pytest is most often compared with. Its style comes from the Java tool JUnit. Every test is a method in a class that inherits from a base class, and you make checks with special methods. It works, and it is always available without installing anything, but it takes more writing to get the same result.
 
 ## TestCase {#testcase}
-TestCase is the base class for tests in the unittest style. You create a class that inherits from `unittest.TestCase`, add methods whose names start with `test`, and the framework finds and runs them. The class can also define `setUp` and `tearDown` methods that run before and after each test. pytest can run TestCase classes too, so you can move an old project over gradually.
+TestCase is the base class for tests in the unittest style. You create a class that inherits from `unittest.TestCase`, add methods whose names start with `test`, and the framework finds and runs them. The class can also define methods that prepare each test and clean up after it. pytest can run TestCase classes too, so you can move an old project over gradually.
 
 ## assertEqual {#assertequal}
 assertEqual is a unittest method that checks that two values are equal, as in `self.assertEqual(add(2, 3), 5)`. It belongs to a family: `assertTrue`, `assertIn`, `assertRaises` and many more, and a learner has to remember which one fits. In pytest you use none of these, because a plain comparison does the same job.
@@ -20,7 +20,7 @@ assert is a plain Python keyword, and it is not special to pytest. It checks a c
 There is one thing to know. Python can run with the `-O` option, which removes all assert statements, so never use assert for checks that must happen in production code, such as validating user input. Tests are safe, because they are not run that way.
 
 ## AssertionError {#assertionerror}
-AssertionError is the exception that Python raises when an assert statement fails. A test runner catches it and reports the test as failed. You rarely handle it yourself. It carries the message you wrote, if any, and pytest adds more detail by showing the values involved.
+AssertionError is the error that Python raises when an assert statement fails. A test runner catches it and reports the test as failed. You rarely handle it yourself. It carries the message you wrote, if any, and pytest adds more detail by showing the values involved.
 
 ## True {#true}
 True is Python's boolean value for yes. An assert on it passes: `assert True` does nothing. In practice you assert expressions that give True, such as `x > 0`. Python also treats many other values as true: any non-empty string, any non-zero number and any non-empty list.
@@ -31,7 +31,7 @@ False is the boolean value for no, and an assert on it fails the test. Python tr
 ## pytest {#pytest}
 pytest is a Python testing framework that lets you write tests as plain functions, using the built-in assert keyword, instead of classes and special methods. You name a function so that it starts with `test_`, put it in a file whose name starts with `test_`, and run the command `pytest`. It finds the tests by itself.
 
-It shows detailed failure messages, supports set-up code through fixtures, can run one test with many inputs, and has a large collection of plugins. Holger Krekel began it in the 2000s, and it is now the most widely used Python testing tool.
+It shows detailed failure messages, supports reusable set-up code, can run one test with many inputs, and has a large collection of plugins. Holger Krekel began it in the 2000s, and it is now the most widely used Python testing tool.
 
 ## A worked example {#example}
 Here is the same check in both styles.
