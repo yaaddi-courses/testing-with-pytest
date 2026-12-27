@@ -439,7 +439,7 @@ testpaths = [""___""]|tests",,,,"testpaths tells pytest which directory to searc
 557,9,multiple_choice,exam,,Assert what `report()` printed with:,`caplog`|`tmp_path`|`capsys`,2,,,`capsys.readouterr().out` holds the printed text.
 558,9,multiple_choice,exam,,Test a missing `API_KEY` without leaks using:,`monkeypatch.delenv`|`del os.environ`|`capsys`,0,,,`monkeypatch` restores the variable after the test.
 559,10,multiple_choice,exam,,Where does `server.stop()` go in a fixture?,Before `yield`|After `yield`|After `return`,1,,,Code after `yield` is the teardown.
-560,10,true_false,exam,,A failed assert skips the `close()` after `yield`.,,false,,,"It runs pass or fail, once setup has reached the `yield`."
+560,10,true_false,exam,,A failed assert stops the `close()` after `yield`.,,false,,,"It runs pass or fail, once setup has reached the `yield`."
 561,11,multiple_choice,exam,,Cover 5 currencies with one test body:,`parametrize`|`skipif`|`xfail`,0,,,Each row becomes its own test run.
 562,13,multiple_choice,exam,,"`@pytest.mark.parametrize('x', [1, 2])` on two tests makes:",2 runs|4 runs|1 run,1,,,"The decorator sits on each test, so each runs twice."
 563,12,multiple_choice,exam,,"A `params=['a','b']` fixture, used by 3 tests. Runs:",3|2|6,2,,,Each of the three tests runs once per value.
